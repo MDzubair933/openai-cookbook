@@ -33,7 +33,7 @@ MODELS = ("gpt-6-luna", DEFAULT_BACKEND_MODEL)
 
 def save(path, value):
     tmp = path.with_suffix(".partial")
-    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -282,7 +282,7 @@ def token_totals(traces, models):
 
 
 async def main(args):
-    cases = json.loads((ROOT / args.cases).read_text())
+    cases = json.loads((ROOT / args.cases).read_text(encoding="utf-8"))
     out = Path(args.out)
     if len(args.models) != len(set(args.models)):
         raise ValueError("Choose each model once. Use --repeats to repeat a case.")

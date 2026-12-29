@@ -26,7 +26,7 @@ def session_start():
         "session": {
             "model": LIVE_MODEL,
             "store": False,
-            "instructions": (backend.ROOT / "live_prompt.txt").read_text(),
+            "instructions": (backend.ROOT / "live_prompt.txt").read_text(encoding="utf-8"),
             "audio": {"format": {"type": "audio/pcm", "rate": RATE}, "output": {"voice": "marin"}},
             "delegation": {"type": "client"},
         },

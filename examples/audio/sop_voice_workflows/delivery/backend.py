@@ -11,7 +11,11 @@ from .store import TOOLS
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_BACKEND_MODEL = "gpt-6.1-terra"
-RULES = (ROOT / "backend_prompt.txt").read_text() + "\n\n" + (ROOT / "SOP.md").read_text()
+RULES = (
+    (ROOT / "backend_prompt.txt").read_text(encoding="utf-8")
+    + "\n\n"
+    + (ROOT / "SOP.md").read_text(encoding="utf-8")
+)
 FUNCTIONS = [
     {"type": "function", **{k: t[k] for k in ("name", "description", "parameters", "strict")}}
     for t in TOOLS.values()
